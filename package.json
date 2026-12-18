@@ -7,7 +7,8 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "mutation": "stryker run"
+    "mutation": "stryker run",
+    "analyze": "node dist/src/cli/analyze.js"
   },
   "repository": {
     "type": "git",
