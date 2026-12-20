@@ -1,221 +1,217 @@
-# MutationWatch 🚀
 
+# MutationWatch
 ### Autonomous AI-Powered Test Quality Engineering Platform
 
-MutationWatch is an AI-powered test quality engineering platform designed to identify weak tests, analyse surviving mutations, generate stronger test cases, and verify improvements through an automated workflow.
+MutationWatch is an AI-powered test quality engineering platform that identifies weak tests through mutation testing, analyses surviving mutations, generates stronger regression tests using AI agents, and verifies candidate improvements through an automated workflow.
 
-It combines mutation testing, AI agents, automated verification, and code quality analysis to improve software testing reliability.
+The platform combines StrykerJS, Omega agent orchestration, automated verification, persistent execution evidence, crash recovery, and SonarCloud quality analysis.
 
----
+## Problem Statement
 
-## 📌 Problem Statement
+Traditional software testing can achieve high code coverage while still failing to detect defects. Mutation testing addresses this limitation by introducing controlled changes (mutants) into source code and checking whether existing tests detect them.
 
-Traditional testing approaches may report high code coverage while still allowing weak test cases to pass. Mutation testing helps identify these weaknesses by introducing small changes into source code and checking whether existing tests detect them.
+MutationWatch aims to automate the identification and improvement of weak tests using AI-powered analysis and verification.
 
-MutationWatch aims to automate this process using AI-powered analysis and test generation.
+## Key Features
 
-## 🎯 Project Objectives
+- Mutation analysis and prioritisation.
+- AI-powered mutation analysis and test generation.
+- Automated candidate verification.
+- TypeScript, Vitest and StrykerJS validation.
+- Persistent agent execution evidence.
+- Checkpoint-based workflow recovery.
+- Interactive dashboard for run and evidence inspection.
+- SonarCloud code quality integration.
 
-- Identify weak test cases using mutation testing.
-- Analyse and prioritise actionable mutations.
-- Generate improved test cases using AI agents.
-- Automatically verify generated tests.
-- Recover interrupted agent workflows.
-- Monitor code quality using SonarQube.
-- Support automated and unattended test improvement workflows.
-
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| TypeScript | Main development language |
-| Node.js | Runtime environment |
-| Omega | AI agent workflow orchestration |
+| TypeScript | Application development |
+| Node.js | Runtime |
+| Omega | AI workflow orchestration |
 | Tirion | Hackathon-required agent tooling |
 | StrykerJS | Mutation testing |
-| Vitest | Automated test execution |
-| SonarQube Cloud | Code quality analysis |
-| Git & GitHub | Version control and collaboration |
+| Vitest | Test execution |
+| SonarCloud | Code quality analysis |
+| React + TypeScript | Dashboard |
+| Vite | Dashboard development and build |
+| Git & GitHub | Version control |
 
----
-
-## 🏗️ System Architecture
+## System Architecture
 
 ```text
 Source Code
-     |
-     v
+    |
+    v
 StrykerJS Mutation Testing
-     |
-     v
+    |
+    v
 Mutation Analysis Engine
-     |
-     v
+    |
+    v
 Mutation Prioritisation
-     |
-     v
-Task Generation
-     |
-     v
+    |
+    v
+Structured Mutation Tasks
+    |
+    v
 Omega Agent Workflow
-     |
-     +----> Input
-     |
-     +----> Analysis
-     |
-     +----> Test Generation
-     |
-     +----> Verification
-     |          |
-     |          +----> TypeScript
-     |          +----> Vitest
-     |          +----> StrykerJS
-     |
-     v
-Final Decision
-     |
-     v
-Evidence and Run Persistence
-     |
-     v
-SonarQube Quality Analysis
+    |
+    +----> Input
+    |
+    +----> Analysis Agent
+    |
+    +----> Test Generation Agent
+    |
+    +----> Verification Agent
+                |
+                +----> TypeScript
+                +----> Vitest
+                +----> StrykerJS
+    |
+    v
+Final Verification Decision
+    |
+    v
+Run Status, Checkpoints and Evidence
+    |
+    v
+Dashboard and SonarCloud Analysis
 ```
 
----
+## Agent Workflow
 
-# 📍 Project Milestones
+1. **Input:** Receives a structured mutation task.
+2. **Analysis:** Analyses the target function and identifies inputs that distinguish the original implementation from the mutant.
+3. **Generation:** Generates structured regression test candidates.
+4. **Verification:** Validates candidates using automated checks.
+5. **Final Decision:** Records whether the candidate is accepted or rejected and persists the verification evidence.
 
-## Milestone 1: Mutation Testing Foundation
+## Project Milestones
 
+### Milestone 1: Mutation Testing Foundation
 **Status: COMPLETE**
 
-Implemented the initial project foundation.
+- TypeScript and Node.js project setup.
+- Vitest integration.
+- StrykerJS configuration.
+- Sample modules and test cases.
 
-### Completed Work
-- TypeScript project setup.
-- Node.js environment configuration.
-- Vitest testing framework integration.
-- StrykerJS mutation testing configuration.
-- Sample source modules and test cases.
-- Initial mutation testing workflow.
-
-## Milestone 2: Mutation Analysis Engine
-
+### Milestone 2: Mutation Analysis Engine
 **Status: COMPLETE**
 
-Implemented the Mutation Analysis Engine, prioritisation system, and baseline persistence.
-
-### Completed Work
-- Reads StrykerJS mutation reports.
+- Reads mutation reports.
 - Calculates mutation scores.
 - Identifies actionable mutations.
-- Classifies mutations into HIGH, MEDIUM, and LOW priority.
-- Generates structured mutation tasks.
-- Persists baseline analysis in `runs/baselines/`.
+- Prioritises mutations.
+- Generates structured tasks.
+- Persists baseline reports.
 
-## Milestone 3: Autonomous AI Agents and Test Generation
+### Milestone 3: Autonomous AI Agents and Test Generation
+**Status: COMPLETE — CORE WORKFLOW DEMONSTRATED**
 
-**Status: CORE WORKFLOW DEMONSTRATED**
+- Omega-based workflow orchestration.
+- Analysis and test-generation agents.
+- Structured candidate verification.
+- Tirion integration through the agent execution workflow.
 
-Implemented the core AI agent workflow using Omega.
+A live-mode agent execution has also been performed. Live execution results must be distinguished from fixture-mode verification results.
 
-### Agent Workflow
+### Milestone 4: Crash Recovery and SonarCloud Integration
+**Status: COMPLETE — INTEGRATION IMPLEMENTED**
 
-1. **Input:** Receives structured mutation tasks.
-2. **Analysis:** Analyses the target function and mutation.
-3. **Generation:** Generates candidate test cases.
-4. **Verification:** Runs TypeScript, Vitest, and StrykerJS.
-5. **Final Decision:** Evaluates verification results and records the outcome.
+- Persistent run state.
+- Checkpoint-based workflow continuation.
+- Resume support for interrupted or failed runs.
+- SonarCloud quality analysis.
 
-### Verified Results
-
-- Successfully generated a candidate test for mutation 13.
-- Mutation 13 changed from NoCoverage to Killed.
-- 12 tests passed.
-- Candidate verification returned ACCEPTED.
-- Mutation score improved from 69.72% to 74.31%.
-
-*These results were obtained in fixture mode.*
-
-## Milestone 4: Crash Recovery and SonarQube Integration
-
+### Milestone 5: Frontend Dashboard and Visualization
 **Status: COMPLETE**
 
-Implemented and verified interrupted-run recovery and code quality integration.
+Dashboard includes:
 
-### Crash Recovery
+- Overview.
+- Mutation Analysis.
+- AI Agents.
+- Run History.
+- Test Reports.
+- Evidence Viewer.
 
-- Started an agent workflow.
-- Interrupted execution during verification.
-- Confirmed that the run state remained available.
-- Verified the interrupted run using the status command.
-- Resumed the same run using `agents:resume`.
-- Confirmed that execution continued from the verification stage.
-- Successfully completed the recovered run.
+The Evidence Viewer retrieves allowlisted evidence files through the dashboard API.
 
-### SonarQube Quality Analysis
+### Milestone 6: End-to-End Automation and Validation
+**Status: IN PROGRESS**
 
-Latest verified project overview:
+Remaining validation:
+
+- Final end-to-end workflow verification.
+- Crash recovery evidence review.
+- Execution log and checkpoint review.
+- Six-hour unattended execution.
+- Final evidence review.
+
+### Milestone 7: Documentation, Demo and Hackathon Submission
+**Status: IN PROGRESS**
+
+- Technical documentation.
+- Architecture and workflow explanation.
+- Three-minute demonstration.
+- Public repository and secrets audit.
+- Final hackathon submission.
+
+## Verified Results
+
+### Fixture-Mode Candidate Verification
+
+The following result was obtained from an accepted fixture-mode run:
+
+| Metric | Result |
+|---|---:|
+| Initial Mutation Score | 69.72% |
+| Improved Mutation Score | 74.31% |
+| Improvement | +4.59 percentage points |
+| Target Mutation | 13 |
+| Before | NoCoverage |
+| After | Killed |
+| Tests Passed | 12 |
+| Regression Detected | No |
+| Verification Status | ACCEPTED |
+
+These figures represent fixture-mode verification and should not be interpreted as a live-mode accepted result.
+
+### Automated Tests
+
+Latest test execution:
+
+- Test files: 4 passed.
+- Total tests: 12 passed.
+- Vitest execution successful.
+
+TypeScript typecheck and dashboard production build have also passed in previous validation runs.
+
+### SonarCloud Quality Analysis
+
+Latest verified Quality Gate screenshot:
 
 | Metric | Result |
 |---|---|
 | Quality Gate | PASSED |
-| Security Rating | A |
+| New Issues | 0 |
 | Reliability Rating | A |
-| Maintainability Rating | A |
+| Security Rating | A |
 | Security Hotspots Reviewed | 100% |
-| Duplications | 0.0% |
+| Duplications | 0.9% |
 | Coverage | Not reported |
 
-## Milestone 5: Frontend Dashboard and Visualization
-
-**Status: PENDING**
-
-Planned Work:
-- Dashboard for mutation analysis results.
-- Mutation score visualisation.
-- Agent execution status.
-- Test generation results.
-- Run history and evidence.
-- Code quality metrics.
-
-## Milestone 6: End-to-End Automation and Validation
-
-**Status: PENDING**
-
-Planned Work:
-- Complete workflow automation.
-- Live agent integration validation.
-- Extended unattended execution.
-- Six-hour continuous run with logs.
-- Error handling and recovery validation.
-- End-to-end testing.
-
-## Milestone 7: Documentation, Demo and Hackathon Submission
-
-**Status: IN PROGRESS**
-
-Planned Work:
-- Complete technical documentation.
-- Architecture and workflow explanation.
-- Demo recording.
-- Crash recovery demonstration.
-- Pull-the-plug test demonstration.
-- GitHub repository preparation.
-- Hackathon submission.
-
----
-
-# ⚙️ Installation
+## Installation
 
 ### Prerequisites
 
 - Node.js
 - npm
 - Git
-- TypeScript-compatible development environment
+- Access to the configured AI agent tooling for live execution
 
 ### Clone Repository
 
@@ -224,16 +220,10 @@ git clone https://github.com/riyachaudhary17/mutationwatch.git
 cd mutationwatch
 ```
 
-### Install Dependencies
+### Install Root Dependencies
 
 ```bash
 npm install
-```
-
-### Type Checking
-
-```bash
-npm run typecheck
 ```
 
 ### Run Tests
@@ -242,55 +232,63 @@ npm run typecheck
 npm test
 ```
 
-### Build Project
+### Type Checking
+
+```bash
+npm run typecheck
+```
+
+### Build Root Project
 
 ```bash
 npm run build
 ```
 
----
-
-# 💻 Available Commands
+## Agent Commands
 
 | Command | Description |
 |---|---|
-| `npm run build` | Builds the TypeScript project |
-| `npm run typecheck` | Checks TypeScript types |
-| `npm test` | Runs Vitest tests |
-| `npm run mutation` | Runs StrykerJS mutation testing |
-| `npm run analyze` | Runs mutation analysis |
-| `npm run agents:dry-run` | Previews agent tasks |
-| `npm run agents:run` | Executes agent workflow |
-| `npm run agents:status` | Displays current agent run status |
-| `npm run agents:resume` | Resumes an interrupted run |
+| `npm run agents:dry-run` | Preview agent tasks |
+| `npm run agents:run` | Execute agent workflow |
+| `npm run agents:status` | Inspect latest run |
+| `npm run agents:resume` | Resume an interrupted run |
 
-### Fixture Mode Example
+Fixture-mode example:
 
 ```bash
 npm run agents:run -- --fixture --limit 1
 ```
 
----
+Live execution uses the configured agent tooling. Follow the required provider and credential setup before running it.
 
-# 📊 Latest Verification Results
+## Dashboard
 
-| Verification | Result |
-|---|---|
-| TypeScript Typecheck | PASS |
-| Vitest Test Files | 4 Passed |
-| Total Tests | 12 Passed |
-| Crash Recovery | PASS |
-| Recovered Run | ACCEPTED |
-| Mutation 13 | KILLED |
-| Initial Mutation Score | 69.72% |
-| Improved Mutation Score | 74.31% |
-| SonarQube Quality Gate | PASSED |
+The dashboard is located in the `dashboard/` directory.
 
----
+Install dashboard dependencies:
 
-# 📁 Evidence and Run Persistence
+```bash
+cd dashboard
+npm install
+```
 
-Agent execution evidence is stored locally under:
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The dashboard development server uses Vite. The dashboard API is provided by:
+
+```bash
+node scripts/dashboard-api.js
+```
+
+Run the API from the project root in a separate terminal.
+
+## Evidence and Run Persistence
+
+Execution evidence is stored locally:
 
 ```text
 runs/
@@ -298,28 +296,23 @@ runs/
   agents/
 ```
 
-Each agent run maintains its execution evidence and status for inspection and recovery.
+Agent run directories contain execution state, checkpoints, verification reports and other workflow evidence.
+
+The dashboard API exposes allowlisted evidence files for inspection.
+
+## Future Work
+
+- Complete final end-to-end validation.
+- Complete the six-hour unattended execution.
+- Review final run logs and checkpoint evidence.
+- Finalise the demonstration and submission materials.
+
+## Repository
+
+GitHub: https://github.com/riyachaudhary17/mutationwatch
+
+Developed as part of the WeMakeDevs Night Shift Hackathon.
 
 ---
 
-# 🔮 Future Scope
-
-- Live Tirion integration validation.
-- Six-hour unattended agent execution.
-- Interactive frontend dashboard.
-- Advanced mutation analytics.
-- More robust AI-generated test cases.
-- Improved end-to-end automation.
-- Extended reporting and visualisation.
-
----
-
-# 👩‍💻 Repository
-
-**GitHub:** https://github.com/riyachaudhary17/mutationwatch
-
-MutationWatch is being developed as part of the WeMakeDevs Night Shift Hackathon.
-
----
-
-*Building more intelligent, autonomous, and reliable software testing workflows.*
+**MutationWatch — Building more intelligent, autonomous, and reliable software testing workflows.**
