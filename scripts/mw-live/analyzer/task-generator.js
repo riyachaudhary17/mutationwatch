@@ -9,6 +9,7 @@ export function generateTasks(mutants) {
             taskId: `TASK-${fingerprint}`,
             mutationId: m.id,
             sourceFile: m.filePath,
+            location: m.location,
             originalCode: m.originalCode,
             replacementCode: m.replacement,
             priority: m.priority,
