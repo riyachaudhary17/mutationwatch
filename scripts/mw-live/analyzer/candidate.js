@@ -48,6 +48,28 @@ function numericLiteral(value) {
     throw new Error('Expected a number or a supported non-finite token');
 }
 
+function parseCandidateJSON(answer) {
+    let jsonText = answer.trim();
+
+    if (jsonText.startsWith('```')) {
+        const firstLineEnd = jsonText.indexOf('\n');
+
+        if (firstLineEnd === -1 || !jsonText.endsWith('```')) {
+            throw new Error('Invalid fenced JSON response');
+        }
+
+        const language = jsonText.slice(3, firstLineEnd).trim().toLowerCase();
+
+        if (language && language !== 'json') {
+            throw new Error('Expected JSON code fence');
+        }
+
+        jsonText = jsonText.slice(firstLineEnd + 1, -3).trim();
+    }
+
+    return JSON.parse(jsonText);
+}
+
 export function renderCandidate(task, answer) {
     const { fn, file } = sample(task);
 
@@ -55,9 +77,7 @@ export function renderCandidate(task, answer) {
         throw new Error('Invalid candidate response size');
     }
 
-    const data = JSON.parse(
-        answer.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1')
-    );
+    const data = parseCandidateJSON(answer);
 
     if (!record(data) ||
         !exact(data, ['cases']) ||

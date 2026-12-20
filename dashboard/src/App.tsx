@@ -203,9 +203,9 @@ function App() {
     setDetailError('')
   }
 
-  useEffect(() => {
-    loadDashboard()
-  }, [])
+ useEffect(() => {
+  void loadDashboard()
+}, [])
 
   const latest = overview?.latestRun
   const verification = latest?.verification
@@ -713,11 +713,11 @@ function App() {
               {runs.map((run) => (
                 <tr
                   key={run.runId}
-                  onClick={() => openRun(run.runId)}
+                  onClick={() => void openRun(run.runId)}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault()
-                      openRun(run.runId)
+                      void openRun(run.runId)
                     }
                   }}
                   tabIndex={0}
@@ -883,14 +883,18 @@ function App() {
                           <small>{(currentFile.size / 1024).toFixed(2)} KB</small>
                         </div>
                         <button
-                          className="refresh-button"
-                          onClick={() => {
-                            navigator.clipboard?.writeText(currentFile.content)
-                          }}
-                        >
-                          Copy content
-                        </button>
-                      </div>
+  className="refresh-button"
+  onClick={() => {
+    void navigator.clipboard
+      ?.writeText(currentFile.content)
+      .catch(() => {
+        setEvidenceError('Unable to copy evidence content.')
+      })
+  }}
+>
+  Copy content
+</button>
+</div>
                       <pre className="evidence-code">
                         {currentFile.content}
                       </pre>
